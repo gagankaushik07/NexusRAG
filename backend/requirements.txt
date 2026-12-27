@@ -1,0 +1,11 @@
+fastapi[standard]
+pydantic-settings
+python-multipart
+sqlalchemy
+psycopg[binary]
+qdrant-client
+pymupdf
+python-docx
+pytest
+httpx
+ruff

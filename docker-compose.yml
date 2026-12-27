@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: nexusrag-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nexusrag
+      POSTGRES_PASSWORD: nexusrag_local
+      POSTGRES_DB: nexusrag
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexusrag -d nexusrag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: nexusrag-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  postgres_data:
+  qdrant_data:

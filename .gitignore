@@ -1,13 +1,32 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Python test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local documents and generated data
+data/
+uploads/
+processed/
+
+# Node.js
 node_modules/
 dist/
-data/uploads/*
-!data/uploads/.gitkeep
-data/processed/
+build/
+
+# Logs and OS files
+*.log
+.DS_Store
