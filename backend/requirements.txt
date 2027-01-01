@@ -13,3 +13,6 @@ ruff
 tokenizers==0.22.2
 
 google-genai>=2.34,<3
+
+# Required by the document embedding pipeline (ModelManager).
+sentence-transformers
