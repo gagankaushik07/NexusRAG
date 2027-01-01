@@ -9,3 +9,7 @@ python-docx
 pytest
 httpx
 ruff
+
+tokenizers==0.22.2
+
+google-genai>=2.34,<3
