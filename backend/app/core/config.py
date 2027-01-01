@@ -12,7 +12,14 @@ class Settings(BaseSettings):
 
     database_url: str
     qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str = ""
     qdrant_collection: str = "nexusrag_chunks"
+
+    # LLM provider configuration
+    llm_provider: str = "gemini"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash-lite"
+    llm_temperature: float = 0.2
 
     cors_origins: list[str] = ["http://localhost:5173"]
 
